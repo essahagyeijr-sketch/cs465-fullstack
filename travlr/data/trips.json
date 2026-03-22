@@ -1,0 +1,32 @@
+[
+  {
+    "code": "ocean",
+    "name": "Ocean Paradise",
+    "length": "7 nights",
+    "start": "2025-06-15",
+    "resort": "Blue Water Resort",
+    "perPerson": "$1200",
+    "image": "/images/trip1.jpg",
+    "description": "Ocean Paradise is a relaxing beach getaway with beautiful views and activities."
+  },
+  {
+    "code": "mountain",
+    "name": "Mountain Adventure",
+    "length": "5 nights",
+    "start": "2025-07-10",
+    "resort": "High Peak Lodge",
+    "perPerson": "$980",
+    "image": "/images/trip2.jpg",
+    "description": "Mountain Adventure is a scenic trip filled with hiking and outdoor fun."
+  },
+  {
+    "code": "city",
+    "name": "City Explorer",
+    "length": "4 nights",
+    "start": "2025-08-01",
+    "resort": "Downtown Suites",
+    "perPerson": "$850",
+    "image": "/images/trip3.jpg",
+    "description": "City Explorer is an exciting urban trip with shopping, dining, and sightseeing."
+  }
+]
