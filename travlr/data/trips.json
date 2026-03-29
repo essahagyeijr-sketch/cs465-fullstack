@@ -1,32 +1,22 @@
 [
   {
-    "code": "ocean",
-    "name": "Ocean Paradise",
+    "code": "BEACH01",
+    "name": "Bahamas Retreat",
     "length": "7 nights",
-    "start": "2025-06-15",
-    "resort": "Blue Water Resort",
+    "start": "2026-06-15",
+    "resort": "Grand Bahamas Resort",
     "perPerson": "$1200",
-    "image": "/images/trip1.jpg",
-    "description": "Ocean Paradise is a relaxing beach getaway with beautiful views and activities."
+    "image": "bahamas.jpg",
+    "description": "Enjoy a relaxing week in the Bahamas with beaches and resort amenities."
   },
   {
-    "code": "mountain",
-    "name": "Mountain Adventure",
+    "code": "MTN01",
+    "name": "Mountain Escape",
     "length": "5 nights",
-    "start": "2025-07-10",
-    "resort": "High Peak Lodge",
-    "perPerson": "$980",
-    "image": "/images/trip2.jpg",
-    "description": "Mountain Adventure is a scenic trip filled with hiking and outdoor fun."
-  },
-  {
-    "code": "city",
-    "name": "City Explorer",
-    "length": "4 nights",
-    "start": "2025-08-01",
-    "resort": "Downtown Suites",
-    "perPerson": "$850",
-    "image": "/images/trip3.jpg",
-    "description": "City Explorer is an exciting urban trip with shopping, dining, and sightseeing."
+    "start": "2026-07-20",
+    "resort": "Alpine Lodge",
+    "perPerson": "$950",
+    "image": "mountain.jpg",
+    "description": "A peaceful mountain getaway with hiking and beautiful scenery."
   }
 ]
