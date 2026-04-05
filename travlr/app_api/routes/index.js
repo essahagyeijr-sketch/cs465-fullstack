@@ -1,7 +1,8 @@
-var express = require('express');
-var router = express.Router();
-var ctrlTrips = require('../controllers/trips');
+const express = require('express');
+const router = express.Router();
+const ctrlTrips = require('../controllers/trips');
 
 router.get('/trips', ctrlTrips.tripsList);
+router.get('/trips/:tripCode', ctrlTrips.tripsFindCode);
 
 module.exports = router;

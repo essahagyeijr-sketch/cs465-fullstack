@@ -1,7 +1,6 @@
-var express = require('express');
-var router = express.Router();
-
-var ctrlTravel = require('../controllers/travel');
+const express = require('express');
+const router = express.Router();
+const ctrlTravel = require('../controllers/travel');
 
 router.get('/', ctrlTravel.travel);
 

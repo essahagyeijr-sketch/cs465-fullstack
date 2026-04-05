@@ -5,21 +5,23 @@
     <div>
       <div class="body">
         <h1>{{title}}</h1>
-
         <ul id="sites">
           {{#each trips}}
           <li>
-            <a href="/travel"><img src="{{image}}" alt="{{name}}"></a>
-            <h2><a href="/travel">{{name}}</a></h2>
-            <p>{{description}}</p>
-            <p><strong>Length:</strong> {{length}}</p>
-            <p><strong>Start:</strong> {{start}}</p>
-            <p><strong>Resort:</strong> {{resort}}</p>
-            <p><strong>Price:</strong> {{perPerson}}</p>
+            <a href="/api/trips/{{this.code}}">
+              <img src="/images/{{this.image}}" alt="{{this.name}}">
+            </a>
+            <h2>
+              <a href="/api/trips/{{this.code}}">{{this.name}}</a>
+            </h2>
+            <p>{{this.description}}</p>
+            <p><strong>Length:</strong> {{this.length}}</p>
+            <p><strong>Start:</strong> {{this.start}}</p>
+            <p><strong>Resort:</strong> {{this.resort}}</p>
+            <p><strong>Per Person:</strong> {{this.perPerson}}</p>
           </li>
           {{/each}}
         </ul>
-
       </div>
     </div>
   </div>
