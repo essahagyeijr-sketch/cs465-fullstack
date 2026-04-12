@@ -1,0 +1,17 @@
+<h2>Trip List</h2>
+
+<button type="button" (click)="onAddTrip()">Add New Trip</button>
+
+<div *ngFor="let trip of trips">
+  <app-trip-card
+    [trip]="trip"
+    (editRequested)="onEditTrip($event)">
+  </app-trip-card>
+</div>
+
+<hr>
+
+<app-trip-edit
+  [trip]="selectedTrip"
+  (tripSaved)="onTripSaved()">
+</app-trip-edit>

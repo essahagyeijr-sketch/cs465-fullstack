@@ -1,0 +1,51 @@
+<h2>{{ formData._id ? 'Edit Trip' : 'Add Trip' }}</h2>
+
+<form (ngSubmit)="onSubmit()">
+  <p>
+    <label>Code:</label><br>
+    <input type="text" [(ngModel)]="formData.code" name="code" required>
+  </p>
+
+  <p>
+    <label>Name:</label><br>
+    <input type="text" [(ngModel)]="formData.name" name="name" required>
+  </p>
+
+  <p>
+    <label>Length:</label><br>
+    <input type="text" [(ngModel)]="formData.length" name="length" required>
+  </p>
+
+  <p>
+    <label>Start:</label><br>
+    <input type="text" [(ngModel)]="formData.start" name="start" required>
+  </p>
+
+  <p>
+    <label>Resort:</label><br>
+    <input type="text" [(ngModel)]="formData.resort" name="resort" required>
+  </p>
+
+  <p>
+    <label>Per Person:</label><br>
+    <input type="text" [(ngModel)]="formData.perPerson" name="perPerson" required>
+  </p>
+
+  <p>
+    <label>Image:</label><br>
+    <input type="text" [(ngModel)]="formData.image" name="image" required>
+  </p>
+
+  <p>
+    <label>Description:</label><br>
+    <textarea [(ngModel)]="formData.description" name="description" required></textarea>
+  </p>
+
+  <button type="submit">
+    {{ formData._id ? 'Update Trip' : 'Add Trip' }}
+  </button>
+
+  <button type="button" *ngIf="formData._id" (click)="onDelete()">
+    Delete Trip
+  </button>
+</form>

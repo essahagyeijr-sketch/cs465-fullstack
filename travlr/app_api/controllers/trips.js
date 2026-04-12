@@ -1,4 +1,5 @@
-const Trip = require('../models/travlr');
+const mongoose = require('mongoose');
+const Trip = mongoose.model('trips');
 
 const tripsList = async (req, res) => {
   try {
@@ -9,15 +10,73 @@ const tripsList = async (req, res) => {
   }
 };
 
-const tripsFindCode = async (req, res) => {
+const tripsFindById = async (req, res) => {
   try {
-    const trips = await Trip.find({ code: req.params.tripCode });
+    const trip = await Trip.findById(req.params.tripId);
+    if (!trip) {
+      return res.status(404).json({ message: 'Trip not found' });
+    }
+    res.status(200).json(trip);
+  } catch (err) {
+    res.status(500).json(err);
+  }
+};
 
-    if (!trips || trips.length === 0) {
+const tripsAddTrip = async (req, res) => {
+  console.log('POST body received:', req.body);
+
+  try {
+    const trip = await Trip.create({
+      code: req.body.code,
+      name: req.body.name,
+      length: req.body.length,
+      start: req.body.start,
+      resort: req.body.resort,
+      perPerson: req.body.perPerson,
+      image: req.body.image,
+      description: req.body.description
+    });
+
+    res.status(201).json(trip);
+  } catch (err) {
+    console.log('POST error:', err);
+    res.status(400).json(err);
+  }
+};
+
+const tripsUpdateTrip = async (req, res) => {
+  try {
+    const trip = await Trip.findById(req.params.tripId);
+
+    if (!trip) {
       return res.status(404).json({ message: 'Trip not found' });
     }
 
-    res.status(200).json(trips);
+    trip.code = req.body.code;
+    trip.name = req.body.name;
+    trip.length = req.body.length;
+    trip.start = req.body.start;
+    trip.resort = req.body.resort;
+    trip.perPerson = req.body.perPerson;
+    trip.image = req.body.image;
+    trip.description = req.body.description;
+
+    const updatedTrip = await trip.save();
+    res.status(200).json(updatedTrip);
+  } catch (err) {
+    res.status(400).json(err);
+  }
+};
+
+const tripsDeleteTrip = async (req, res) => {
+  try {
+    const deletedTrip = await Trip.findByIdAndDelete(req.params.tripId);
+
+    if (!deletedTrip) {
+      return res.status(404).json({ message: 'Trip not found' });
+    }
+
+    res.status(200).json({ message: 'Trip deleted successfully' });
   } catch (err) {
     res.status(500).json(err);
   }
@@ -25,5 +84,8 @@ const tripsFindCode = async (req, res) => {
 
 module.exports = {
   tripsList,
-  tripsFindCode
+  tripsFindById,
+  tripsAddTrip,
+  tripsUpdateTrip,
+  tripsDeleteTrip
 };
